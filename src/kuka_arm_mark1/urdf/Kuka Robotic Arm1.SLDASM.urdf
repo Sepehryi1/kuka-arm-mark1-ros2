@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="kuka_arm_mark1">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.0016909 0.042126 0.19418"
+        rpy="0 0 0" />
+      <mass
+        value="72.845" />
+      <inertia
+        ixx="2.302"
+        ixy="-0.036052"
+        ixz="0.00032308"
+        iyy="1.8691"
+        iyz="0.078266"
+        izz="2.3429" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://kuka_arm_mark1/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.886 0.325 0.012 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://kuka_arm_mark1/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Link1">
+    <inertial>
+      <origin
+        xyz="0.1213 0.027898 0.15432"
+        rpy="0 0 0" />
+      <mass
+        value="24.869" />
+      <inertia
+        ixx="0.42554"
+        ixy="0.016689"
+        ixz="-0.15449"
+        iyy="0.69103"
+        iyz="-0.014527"
+        izz="0.69429" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://kuka_arm_mark1/meshes/Link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.886 0.325 0.012 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://kuka_arm_mark1/meshes/Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="j1"
+    type="revolute">
+    <origin
+      xyz="0 0 0.393"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Link1" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="5" />
+    <dynamics
+      damping="1"
+      friction="5" />
+  </joint>
+  <link
+    name="Link2">
+    <inertial>
+      <origin
+        xyz="-0.23283 -0.024543 0.19799"
+        rpy="0 0 0" />
+      <mass
+        value="13.929" />
+      <inertia
+        ixx="0.28575"
+        ixy="0.0061811"
+        ixz="0.26463"
+        iyy="0.59428"
+        iyz="-0.0055624"
+        izz="0.36555" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://kuka_arm_mark1/meshes/Link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.886 0.325 0.012 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://kuka_arm_mark1/meshes/Link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="j2"
+    type="revolute">
+    <origin
+      xyz="0.27462 -0.13464 0.243"
+      rpy="0 0 0" />
+    <parent
+      link="Link1" />
+    <child
+      link="Link2" />
+    <axis
+      xyz="-0.08433 -0.99644 0" />
+    <limit
+      lower="-2"
+      upper="0.78"
+      effort="500"
+      velocity="5" />
+    <dynamics
+      damping="1"
+      friction="5" />
+  </joint>
+  <link
+    name="Link3">
+    <inertial>
+      <origin
+        xyz="0.058345 0.13422 -0.019234"
+        rpy="0 0 0" />
+      <mass
+        value="16.42" />
+      <inertia
+        ixx="0.068078"
+        ixy="0.012191"
+        ixz="0.019244"
+        iyy="0.46685"
+        iyz="0.0034166"
+        izz="0.45608" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://kuka_arm_mark1/meshes/Link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.886 0.325 0.012 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://kuka_arm_mark1/meshes/Link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="j3"
+    type="revolute">
+    <origin
+      xyz="-0.51404 0.043504 0.44364"
+      rpy="0 0 0" />
+    <parent
+      link="Link2" />
+    <child
+      link="Link3" />
+    <axis
+      xyz="0.08433 0.99644 0" />
+    <limit
+      lower="-4.44"
+      upper="0.28"
+      effort="500"
+      velocity="5" />
+    <dynamics
+      damping="1"
+      friction="5" />
+  </joint>
+  <link
+    name="Link4">
+    <inertial>
+      <origin
+        xyz="0.090971 -0.0019383 -0.006021"
+        rpy="0 0 0" />
+      <mass
+        value="2.3808" />
+      <inertia
+        ixx="0.0042396"
+        ixy="-0.00027836"
+        ixz="0.00091277"
+        iyy="0.01401"
+        iyz="4.6234E-05"
+        izz="0.013937" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://kuka_arm_mark1/meshes/Link4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.886 0.325 0.012 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://kuka_arm_mark1/meshes/Link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="j4"
+    type="revolute">
+    <origin
+      xyz="0.5014 0.10208 -0.03617"
+      rpy="0 0 0" />
+    <parent
+      link="Link3" />
+    <child
+      link="Link4" />
+    <axis
+      xyz="0.99607 -0.084299 -0.027296" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="500"
+      velocity="5" />
+    <dynamics
+      damping="1"
+      friction="5" />
+  </joint>
+  <link
+    name="Link5">
+    <inertial>
+      <origin
+        xyz="0.087287 0.087754 -0.045807"
+        rpy="0 0 0" />
+      <mass
+        value="2.0784" />
+      <inertia
+        ixx="0.0088568"
+        ixy="-0.0004481"
+        ixz="7.0527E-05"
+        iyy="0.0072513"
+        iyz="0.0025425"
+        izz="0.010091" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://kuka_arm_mark1/meshes/Link5.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.886 0.325 0.012 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://kuka_arm_mark1/meshes/Link5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="j5"
+    type="revolute">
+    <origin
+      xyz="0.16912 -0.090471 0.039762"
+      rpy="0 0 0" />
+    <parent
+      link="Link4" />
+    <child
+      link="Link5" />
+    <axis
+      xyz="0.058951 0.86044 -0.50612" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="500"
+      velocity="5" />
+    <dynamics
+      damping="1"
+      friction="5" />
+  </joint>
+  <link name="world"/>
+  <joint name="world_to_base" type="fixed">
+      <parent link="world"/>
+      <child link="base_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+</robot>

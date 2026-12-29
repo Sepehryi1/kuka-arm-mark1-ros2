@@ -1,0 +1,68 @@
+robot:
+  name: kuka_arm_mark1
+  move_group: arm
+  base_frame: world
+  end_effector_link: Link5
+  joint_state_topic: /joint_states
+  move_group_action: /move_action
+  execute_trajectory_action: /execute_trajectory
+  follow_joint_trajectory_action: /arm_controller/follow_joint_trajectory
+  compute_ik_service: /compute_ik
+  compute_fk_service: /compute_fk
+  state_validity_service: /check_state_validity
+  use_sim_time: true
+
+motion:
+  velocity_scaling: 0.10
+  acceleration_scaling: 0.10
+  planning_time: 5.0
+  planning_attempts: 5
+  planner_id: RRTConnectkConfigDefault
+  pipeline_id: ompl
+
+timeouts:
+  service: 5.0
+  ik_solver: 1.0
+  planning_margin: 10.0
+  joint_state_stale: 2.0
+
+home:
+  j1: 0.0
+  j2: 0.0
+  j3: 0.0
+  j4: 0.0
+  j5: 0.0
+
+joints:
+  - name: j1
+    lower: -3.14
+    upper: 3.14
+    velocity: 5.0
+  - name: j2
+    lower: -2.0
+    upper: 0.78
+    velocity: 5.0
+  - name: j3
+    lower: -4.44
+    upper: 0.28
+    velocity: 5.0
+  - name: j4
+    lower: -3.14
+    upper: 3.14
+    velocity: 5.0
+  - name: j5
+    lower: -1.57
+    upper: 1.57
+    velocity: 5.0
+
+kinematics:
+  urdf_package: kuka_arm_mark1
+  urdf_relative_path: urdf/Kuka Robotic Arm1.SLDASM.urdf
+  root_link: world
+  tip_link: Link5
+  ik_position_tolerance: 0.002
+  ik_orientation_tolerance: 0.015
+  ik_max_iterations: 250
+  ik_damping: 0.04
+  ik_restarts: 150
+  ik_time_limit: 6.0

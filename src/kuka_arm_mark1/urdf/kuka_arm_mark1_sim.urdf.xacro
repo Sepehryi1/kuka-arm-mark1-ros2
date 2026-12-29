@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="kuka_arm_mark1">
+
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml"/>
+    <xacro:arg name="sim_mode" default="false"/>
+
+    <!-- Import robot model -->
+    <xacro:include filename="$(find kuka_arm_mark1)/urdf/Kuka Robotic Arm1.SLDASM.urdf"/>
+
+    <!-- Import ros2_control configuration -->
+    <xacro:include filename="kuka_arm_mark1.ros2_control.xacro"/>
+
+    <!-- Select hardware interface -->
+    <xacro:kuka_arm_mark1_ros2_control
+        name="arm_system"
+        initial_positions_file="$(arg initial_positions_file)"
+        sim_mode="$(arg sim_mode)"/>
+
+    <xacro:if value="$(arg sim_mode)">
+        <gazebo>
+            <plugin filename="gz_ros2_control-system"
+                    name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+                <parameters>$(find kuka_arm_mark1)/config/ros2_controllers.yaml</parameters>
+            </plugin>
+        </gazebo>
+    </xacro:if>
+    
+</robot>
+
