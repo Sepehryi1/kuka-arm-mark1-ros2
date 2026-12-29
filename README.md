@@ -4,13 +4,32 @@ A custom 5-DOF robot arm, simulated and controlled with ROS 2, Gazebo Sim, ros2_
 
 > **Simulation only.** The STOP button cancels a software motion request. It is not an emergency stop, and nothing here has been validated on real hardware. This project is not affiliated with KUKA.
 
-**Contents:** [Overview](#overview) · [Applications](#applications) · [Research value](#research-value) · [Project stages](#project-stages) · [Robot](#robot) · [Architecture](#architecture) · [ROS 2 communication graph](#ros-2-communication-graph) · [Code structure](#code-structure) · [Cartesian target pipeline](#cartesian-target-pipeline) · [Environment](#environment) · [Repository layout](#repository-layout) · [Build](#build) · [Run](#run) · [GUI](#gui) · [Kinematics](#kinematics) · [Testing and validation](#testing-and-validation) · [GUI states](#gui-states) · [Limitations](#limitations) · [Roadmap](#roadmap) · [License](#license)
+**Contents:** [Overview](#overview) · [Gallery](#gallery) · [Applications](#applications) · [Research value](#research-value) · [Project stages](#project-stages) · [Robot](#robot) · [Architecture](#architecture) · [ROS 2 communication graph](#ros-2-communication-graph) · [Code structure](#code-structure) · [Cartesian target pipeline](#cartesian-target-pipeline) · [Environment](#environment) · [Repository layout](#repository-layout) · [Build](#build) · [Run](#run) · [GUI](#gui) · [Kinematics](#kinematics) · [Testing and validation](#testing-and-validation) · [GUI states](#gui-states) · [Limitations](#limitations) · [Roadmap](#roadmap) · [License](#license)
 
 ## Overview
 
 KUKA ARM MARK1 is an end-to-end software stack for a custom 5-DOF manipulator: a robot description, a physics simulation, joint control, collision-aware motion planning and an operator interface. It shows how these layers connect, from a Cartesian target typed by a user to joint motion in the simulator.
 
 The project addresses a practical problem. An arm with fewer than six joints cannot reach every combination of position and orientation, so generic six-axis workflows fail in ways that are hard to read. Here the operator chooses which constraints matter and sees the result of each processing stage separately.
+
+## Gallery
+
+### Gazebo simulation
+![KUKA ARM MARK1 in Gazebo](docs/images/gazebo.png)
+
+### Motion planning in RViz
+![Planned trajectory in RViz](docs/images/rviz.png)
+
+### Control GUI
+
+**Cartesian / IK**
+![Cartesian and IK tab](docs/images/gui-cartesian.png)
+
+**Joint Control**
+![Joint control tab](docs/images/gui-joints.png)
+
+**Trajectory**
+![Waypoint trajectory tab](docs/images/gui-trajectory.png)
 
 ## Applications
 
