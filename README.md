@@ -319,4 +319,4 @@ flowchart LR
 
 ## License
 
-`package.xml` of the GUI declares BSD-3-Clause. A `LICENSE` file still needs to be added.
+`package.xml` of the GUI declares BSD-3-Clause.
